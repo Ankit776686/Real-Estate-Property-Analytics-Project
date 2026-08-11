@@ -1,2 +1,594 @@
-# Real-Estate-Property-Analytics-Project
+# 🏠 Real Estate Property Analytics using SQL Server
+
+## 📌 Project Overview
+
+The **Real Estate Property Analytics** project is a SQL-based data analytics project developed using **Microsoft SQL Server and SQL Server Management Studio (SSMS)**.
+
 The purpose of this project is to analyze real estate properties, customers, agents, property transactions, sales, rentals, pricing, revenue, and market trends.
+
+The project demonstrates how SQL Server can be used to transform raw real estate data into meaningful business insights that support **property pricing decisions, sales performance analysis, agent evaluation, customer analysis, revenue tracking, and market trend identification**.
+
+This project simulates a real-world analytics environment where Real Estate Analysts, Sales Analysts, Property Management teams, Business Analysts, Data Analysts, and Business Intelligence professionals use data to monitor business performance and make data-driven decisions.
+
+---
+
+## 🎯 Business Objectives
+
+The main objectives of this project are:
+
+* Analyze property sales performance.
+* Monitor rental property performance.
+* Evaluate real estate agent performance.
+* Analyze customer and buyer behavior.
+* Understand property pricing patterns.
+* Identify high-demand cities and locations.
+* Analyze revenue generated from property sales.
+* Compare listing prices with actual selling prices.
+* Measure property selling time.
+* Analyze monthly property listing and sales trends.
+* Calculate property conversion rates.
+* Identify top-performing agents.
+* Identify expensive and affordable properties.
+* Analyze customer types such as Buyers and Tenants.
+* Build an executive-level real estate analytics dataset.
+* Prepare SQL data for Power BI dashboard development.
+
+---
+
+## 🗂️ Database Structure
+
+The project contains four main relational tables:
+
+### 1. Agents
+
+Stores information about real estate agents.
+
+**Columns:**
+
+* `agent_id`
+* `agent_name`
+* `city`
+* `experience_years`
+
+### 2. Customers
+
+Stores information about buyers and tenants.
+
+**Columns:**
+
+* `customer_id`
+* `customer_name`
+* `city`
+* `customer_type`
+
+### 3. Properties
+
+Stores property listing information.
+
+**Columns:**
+
+* `property_id`
+* `property_type`
+* `city`
+* `bedrooms`
+* `listing_price`
+* `listing_date`
+* `agent_id`
+
+### 4. Transactions
+
+Stores property sales and rental transaction information.
+
+**Columns:**
+
+* `transaction_id`
+* `property_id`
+* `customer_id`
+* `transaction_type`
+* `transaction_date`
+* `sale_price`
+
+---
+
+## 🔗 Database Relationships
+
+The database follows a relational structure.
+
+```text
+Agents
+   │
+   │ agent_id
+   ▼
+Properties
+   │
+   │ property_id
+   ▼
+Transactions
+   │
+   │ customer_id
+   ▼
+Customers
+```
+
+### Relationships
+
+* One agent can manage multiple properties.
+* One property can have transaction records.
+* Customers can participate in property transactions.
+* Properties are connected to agents through `agent_id`.
+* Transactions are connected to properties through `property_id`.
+* Transactions are connected to customers through `customer_id`.
+
+---
+
+## 🛠️ Technologies Used
+
+* **Microsoft SQL Server**
+* **SQL Server Management Studio (SSMS)**
+* **T-SQL**
+* Relational Database Management System
+* **GitHub**
+* **Power BI** for potential dashboard visualization
+
+---
+
+## 🧠 SQL Concepts Demonstrated
+
+This project covers several important SQL concepts used in real-world data analytics.
+
+### DDL
+
+* `CREATE DATABASE`
+* `CREATE TABLE`
+* Primary Keys
+* Foreign Keys
+* Constraints
+
+### DML
+
+* `INSERT`
+* Data manipulation
+* Data validation
+
+### Joins
+
+* `INNER JOIN`
+* `LEFT JOIN`
+
+### Aggregations
+
+* `COUNT()`
+* `SUM()`
+* `AVG()`
+* `MIN()`
+* `MAX()`
+
+### Data Grouping
+
+* `GROUP BY`
+* `HAVING`
+* `ORDER BY`
+
+### Conditional Logic
+
+* `CASE WHEN`
+
+### Date Analysis
+
+* `DATEDIFF()`
+* `YEAR()`
+* `MONTH()`
+* `DATEPART()`
+* `FORMAT()`
+
+### Advanced SQL
+
+* Common Table Expressions (CTEs)
+* Window Functions
+* `RANK()`
+* `ROW_NUMBER()`
+* `SUM() OVER()`
+* `NULLIF()`
+* `COALESCE()`
+
+---
+
+# 📊 Business KPIs & Analysis
+
+## 1. Total Properties Listed
+
+Calculates the total number of properties available in the database.
+
+## 2. Total Properties Sold
+
+Identifies the number of properties successfully sold.
+
+## 3. Total Rental Properties
+
+Measures the number of properties involved in rental transactions.
+
+## 4. Total Sales Revenue
+
+Calculates the total revenue generated from property sales.
+
+## 5. Average Property Price
+
+Determines the average listing price across all properties.
+
+## 6. Average Selling Price
+
+Calculates the average price of properties that were sold.
+
+## 7. Average Rent
+
+Measures the average rental transaction value.
+
+## 8. Revenue by City
+
+Analyzes which cities generate the highest property sales revenue.
+
+## 9. Revenue by Property Type
+
+Compares revenue generated by:
+
+* Apartments
+* Villas
+* Studios
+* Other property types
+
+## 10. Agent-wise Sales Performance
+
+Measures each agent's:
+
+* Total sales
+* Total revenue
+* Average transaction value
+
+## 11. Top Performing Agents
+
+Uses aggregation and ranking functions to identify the best-performing real estate agents.
+
+## 12. Average Selling Time
+
+Calculates the number of days between property listing date and transaction date using SQL Server's `DATEDIFF()` function.
+
+## 13. Property Listing Trend
+
+Analyzes the number of properties listed by month.
+
+## 14. Monthly Sales Trend
+
+Tracks monthly:
+
+* Number of sales
+* Sales revenue
+
+## 15. Most Expensive Property Sold
+
+Identifies the highest-value property transaction.
+
+## 16. Cheapest Property Sold
+
+Identifies the lowest-value property transaction.
+
+## 17. Property Demand by City
+
+Measures transaction activity across different cities to identify high-demand markets.
+
+## 18. Buyer vs Tenant Analysis
+
+Compares the proportion of customers who are:
+
+* Buyers
+* Tenants
+
+## 19. Average Bedrooms Sold
+
+Calculates the average number of bedrooms among sold properties.
+
+## 20. Listing-to-Sale Conversion Rate
+
+Measures how many listed properties successfully converted into sales.
+
+### Formula
+
+```text
+Conversion Rate =
+Sold Properties / Total Listed Properties × 100
+```
+
+---
+
+# 💰 Pricing Analysis
+
+The project compares the original property listing price with the actual sale price.
+
+This helps identify:
+
+* Price differences
+* Discounts
+* Pricing effectiveness
+* Negotiation patterns
+* Selling price vs listing price
+
+The project categorizes properties into:
+
+* Affordable
+* Mid Range
+* Premium
+* Luxury
+
+using SQL Server's `CASE WHEN`.
+
+---
+
+# 📈 Agent Performance Analysis
+
+Agent performance is evaluated using:
+
+* Number of properties sold
+* Total sales revenue
+* Average transaction value
+* Years of experience
+* Agent ranking
+
+SQL Server window functions such as `RANK()` are used to rank agents according to their generated revenue.
+
+---
+
+# 🏙️ Market Analysis
+
+The project analyzes real estate market performance across cities.
+
+Important business questions include:
+
+* Which city generates the highest sales revenue?
+* Which city has the highest transaction activity?
+* Which property type generates the most revenue?
+* Which properties sell faster?
+* What is the average property price?
+* What is the average selling price?
+* What is the difference between listing and selling price?
+* Which city has the highest property demand?
+
+---
+
+# 🔍 Key SQL Queries Included
+
+The project includes SQL queries for:
+
+```text
+Total Properties
+Total Properties Sold
+Total Rental Properties
+Total Sales Revenue
+Average Property Price
+Average Selling Price
+Average Rent
+Revenue by City
+Revenue by Property Type
+Agent-wise Sales
+Top Performing Agents
+Average Selling Time
+Monthly Listing Trend
+Monthly Sales Trend
+Most Expensive Property
+Cheapest Property
+City Demand
+Buyer vs Tenant Ratio
+Average Bedrooms Sold
+Conversion Rate
+Pricing Analysis
+Agent Ranking
+City Ranking
+Executive Dashboard
+```
+
+---
+
+# 📊 Executive Dashboard Dataset
+
+A final dashboard-ready SQL query combines information from:
+
+* Properties
+* Agents
+* Customers
+* Transactions
+
+The resulting dataset can be imported into **Microsoft Power BI** to create an executive real estate analytics dashboard.
+
+Possible dashboard KPIs include:
+
+* 🏠 Total Properties
+* 💰 Total Sales Revenue
+* 🏷️ Average Property Price
+* 📈 Total Properties Sold
+* 🏘️ Total Rental Properties
+* 👨‍💼 Top Performing Agent
+* 🏙️ Top Performing City
+* ⏱️ Average Selling Days
+* 📊 Conversion Rate
+* 🏢 Top Property Type
+
+---
+
+# 📁 Project Files
+
+```text
+Real-Estate-Property-Analytics/
+│
+├── Real_Estate_Property_Analytics_SQL_Server.sql
+├── real-estate-sql-analysis.png
+└── README.md
+```
+
+---
+
+# 🚀 How to Run the Project
+
+### Step 1 — Install SQL Server
+
+Install **Microsoft SQL Server** on your system.
+
+### Step 2 — Install SSMS
+
+Install **SQL Server Management Studio (SSMS)**.
+
+### Step 3 — Open SSMS
+
+Connect to your SQL Server instance.
+
+### Step 4 — Create the Database
+
+Run:
+
+```sql
+CREATE DATABASE Real_Estate_DB;
+```
+
+### Step 5 — Select the Database
+
+Run:
+
+```sql
+USE Real_Estate_DB;
+```
+
+### Step 6 — Create Tables
+
+Execute the table creation queries in the following order:
+
+```text
+1. Agents
+2. Customers
+3. Properties
+4. Transactions
+```
+
+This order is important because the tables contain foreign-key relationships.
+
+### Step 7 — Insert Data
+
+Insert sample data into:
+
+```text
+Agents
+Customers
+Properties
+Transactions
+```
+
+### Step 8 — Verify Data
+
+Run:
+
+```sql
+SELECT * FROM Agents;
+
+SELECT * FROM Customers;
+
+SELECT * FROM Properties;
+
+SELECT * FROM Transactions;
+```
+
+### Step 9 — Run Analytical Queries
+
+Execute the KPI and business analysis queries one by one.
+
+### Step 10 — Connect to Power BI
+
+The final dashboard-ready query can be connected to **Power BI Desktop** to create visualizations and an executive dashboard.
+
+---
+
+# 🎯 Business Value
+
+This project demonstrates how SQL Server can be used to solve practical real estate business problems.
+
+The analysis can help businesses:
+
+* Identify profitable markets.
+* Evaluate agent performance.
+* Optimize property pricing.
+* Monitor sales and rental performance.
+* Identify high-demand locations.
+* Understand customer segments.
+* Track revenue trends.
+* Improve property conversion rates.
+* Analyze selling time.
+* Compare listing price with actual selling price.
+* Support data-driven decision-making.
+
+---
+
+# 💡 Learning Outcomes
+
+Through this project, I strengthened my practical knowledge of:
+
+* Microsoft SQL Server
+* SSMS
+* T-SQL
+* SQL database design
+* Relational database concepts
+* Primary and foreign keys
+* Data validation
+* SQL Joins
+* Aggregation
+* GROUP BY
+* HAVING
+* CASE WHEN
+* Date Functions
+* CTEs
+* Window Functions
+* Ranking
+* Business KPI development
+* Market analysis
+* Real-world SQL problem solving
+* Power BI-ready data preparation
+
+---
+
+# 👨‍💻 Project Summary
+
+**Real Estate Property Analytics** is a practical SQL Server analytics project that demonstrates the complete process of designing a relational database, creating tables, establishing relationships, inserting structured data, performing SQL analysis, calculating business KPIs, and preparing an executive-level dataset for visualization.
+
+The project focuses on converting real estate transaction data into actionable insights related to **sales, rentals, pricing, customers, agents, revenue, market demand, and property performance**.
+
+This project is suitable for demonstrating practical SQL and analytics skills for roles such as:
+
+* Data Analyst
+* SQL Developer
+* Business Analyst
+* Real Estate Analyst
+* Sales Analyst
+* BI Analyst
+* Reporting Analyst
+
+---
+
+## ⭐ Project Highlights
+
+✔ Microsoft SQL Server
+✔ SQL Server Management Studio (SSMS)
+✔ T-SQL
+✔ 4 Relational Tables
+✔ Primary & Foreign Keys
+✔ SQL Joins
+✔ Aggregate Functions
+✔ GROUP BY & HAVING
+✔ CASE WHEN
+✔ CTEs
+✔ Window Functions
+✔ Ranking Functions
+✔ Date Analysis
+✔ Sales & Rental Analytics
+✔ Agent Performance Analysis
+✔ Property Pricing Analysis
+✔ Customer Analysis
+✔ Market Trend Analysis
+✔ Revenue Analysis
+✔ Conversion Rate Analysis
+✔ Executive Dashboard Dataset
+✔ Power BI Integration Ready
+
